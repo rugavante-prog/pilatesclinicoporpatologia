@@ -142,7 +142,7 @@ footer small{display:block;margin-top:6px;opacity:.85}
   .lead{font-size:18px}.list li,.num li,.kcard ul,.bcard p,blockquote,details p{font-size:16px}
   .timer b{font-size:48px}
 }
-.slide{flex:0 0 88vw;max-width:560px}.slide .mimg{border-radius:14px}</style>
+.slide{flex:0 0 78vw;max-width:420px}.slide .mimg{border-radius:14px;aspect-ratio:2/3;object-fit:cover}</style>
 <!-- Pixel da Utmify: cole o ID entre as aspas -->
 <script>
 window.pixelId = "";
@@ -378,7 +378,7 @@ var K=[["🦴", "Coluna (20 mapas) — O aluno que mais aparece", ["Hérnia de d
 var B=[["Fichas de Avaliação do Aluno", "de R$47 por GRÁTIS", "1", "Modelo pronto pra primeira aula e reavaliação."], ["50 Aulas Prontas por Objetivo", "de R$37 por GRÁTIS", "2", "Sequências montadas pra aplicar na hora."], ["Pilates em Casa pro Aluno", "de R$37 por GRÁTIS", "3", "Exercícios de solo pra entregar ao aluno."], ["Guia Visual dos Aparelhos", "de R$27 por GRÁTIS", "4", "Reformer, cadillac, chair e barrel: molas, ajustes e cuidados."]];
 function e(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
-var h="";G.forEach(function(g,gi){h+='<div class="group"><h3>'+g[0]+' '+e(g[1])+'</h3><p>'+e(g[2])+'</p><div class="car" id="c'+gi+'">';g[3].forEach(function(m){var n=String(m[0]).padStart(2,"0"),src='img/mapas/mapa-'+n+'.webp?v=2';h+='<div class="slide"><img class="mimg" data-ph="'+src+'" src="'+src+'" width="1200" height="800" alt="Mapa de pilates clínico: '+e(m[1])+'" loading="lazy" decoding="async"><p>'+e(m[1])+'</p></div>'});h+='</div>'+(g[3].length>1?'<div class="arrows"><button type="button" data-c="c'+gi+'" data-d="-1" aria-label="Ver mapas anteriores">‹</button><button type="button" data-c="c'+gi+'" data-d="1" aria-label="Ver mais mapas">›</button></div>':'')+'</div>'});
+var h="";G.forEach(function(g,gi){h+='<div class="group"><h3>'+g[0]+' '+e(g[1])+'</h3><p>'+e(g[2])+'</p><div class="car" id="c'+gi+'">';g[3].forEach(function(m){var n=String(m[0]).padStart(2,"0"),src='img/mapas/mapa-'+n+'.webp?v=2';h+='<div class="slide"><img class="mimg" data-ph="'+src+'" src="'+src+'" width="900" height="1350" alt="Mapa de pilates clínico: '+e(m[1])+'" loading="lazy" decoding="async"><p>'+e(m[1])+'</p></div>'});h+='</div>'+(g[3].length>1?'<div class="arrows"><button type="button" data-c="c'+gi+'" data-d="-1" aria-label="Ver mapas anteriores">‹</button><button type="button" data-c="c'+gi+'" data-d="1" aria-label="Ver mais mapas">›</button></div>':'')+'</div>'});
 document.getElementById("groups").innerHTML=h;
 document.getElementById("groups").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var c=document.getElementById(b.dataset.c),s=c.firstElementChild,d=+b.dataset.d;if(!s)return;var max=c.scrollWidth-c.clientWidth,step=s.offsetWidth+16;if(d>0&&c.scrollLeft>=max-4){c.scrollTo({left:0,behavior:"smooth"});return}if(d<0&&c.scrollLeft<=4){c.scrollTo({left:max,behavior:"smooth"});return}c.scrollTo({left:Math.max(0,Math.min(max,c.scrollLeft+step*d)),behavior:"smooth"})});
 
